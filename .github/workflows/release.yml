@@ -23,15 +23,33 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set Release Version
+        run: |
+          echo "VERSION=$(echo $TAG | sed s/v//g)" >> $GITHUB_ENV
+
+      - name: Verify bosh release exists for tag
+        run: |
+          RECORD="releases/falcon-sensor/falcon-sensor-${VERSION}.yml"
+          INDEX="releases/falcon-sensor/index.yml"
+          HINT="Run 'Build Release Artifacts' with version ${VERSION}, merge its PR, then create the release."
+
+          if [ ! -f "$RECORD" ]; then
+            echo "::error::Final release record ${RECORD} not found. ${HINT}"
+            exit 1
+          fi
+
+          if ! grep -qE "^[[:space:]]+version: \"?${VERSION//./\\.}\"?[[:space:]]*$" "$INDEX"; then
+            echo "::error::Version ${VERSION} not found in ${INDEX}. ${HINT}"
+            exit 1
+          fi
+
+          echo "Bosh release ${VERSION} components found"
+
       - name: Install kiln
         run: |
           KILNREL=$(basename $(curl -Ls -o /dev/null -w %{url_effective} https://github.com/pivotal-cf/kiln/releases/latest) | sed s/v//g)
           curl -sSLo /tmp/kiln https://github.com/pivotal-cf/kiln/releases/latest/download/kiln-linux-amd64-${KILNREL}
           chmod +x /tmp/kiln && sudo mv /tmp/kiln /usr/local/bin/kiln
-
-      - name: Set Release Version
-        run: |
-          echo "VERSION=$(echo $TAG | sed s/v//g)" >> $GITHUB_ENV
 
       - name: Create pivotal tile
         run: |
