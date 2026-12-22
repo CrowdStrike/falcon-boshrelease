@@ -26,28 +26,35 @@ if [[ ! -f /opt/CrowdStrike/falconctl ]]; then
 fi
 
 if [[ -f /opt/CrowdStrike/falconctl ]]; then
-    FALCON_ARGS=""
+    # When uninstall and maintenance protection is armed, falconctl rejects
+    # setting changes such as --tags, so skip reconfiguring the sensor.
+    MAINTENANCE_STATE=$(/opt/CrowdStrike/falconctl -g --protection-status 2>/dev/null || true)
+    if grep -qiE '(^|[^[:alpha:]])armed[[:space:]]*[=:][[:space:]]*true' <<< "$MAINTENANCE_STATE"; then
+        echo "Uninstall and maintenance protection is armed (${MAINTENANCE_STATE}); skipping falconctl configuration"
+    else
+        FALCON_ARGS=""
 <% if p("falcon.cid", nil) -%>
-    FALCON_ARGS+=" --cid=<%= p('falcon.cid') %>"
+        FALCON_ARGS+=" --cid=<%= p('falcon.cid') %>"
 <% end -%>
 <% if p("falcon.provisioning_token", nil) -%>
-    FALCON_ARGS+=" --provisioning-token=<%= p('falcon.provisioning_token') %>"
+        FALCON_ARGS+=" --provisioning-token=<%= p('falcon.provisioning_token') %>"
 <% end -%>
 <% if p("falcon.tags", nil) -%>
-    FALCON_ARGS+=" --tags=<%= p('falcon.tags') %>"
+        FALCON_ARGS+=" --tags=<%= p('falcon.tags') %>"
 <% end -%>
 <% if p("falcon.apd", nil) -%>
-    FALCON_ARGS+=" --apd=<%= p('falcon.apd') %>"
+        FALCON_ARGS+=" --apd=<%= p('falcon.apd') %>"
 <% end -%>
 <% if p("falcon.aph", nil) -%>
-    FALCON_ARGS+=" --apd=false"
-    FALCON_ARGS+=" --aph=<%= p('falcon.aph') %>"
+        FALCON_ARGS+=" --apd=false"
+        FALCON_ARGS+=" --aph=<%= p('falcon.aph') %>"
 <% end -%>
 <% if p("falcon.app", nil) -%>
-    FALCON_ARGS+=" --app=<%= p('falcon.app') %>"
+        FALCON_ARGS+=" --app=<%= p('falcon.app') %>"
 <% end -%>
 
-    if [ -n "$FALCON_ARGS" ] ; then
-        /opt/CrowdStrike/falconctl -s -f ${FALCON_ARGS}
+        if [ -n "$FALCON_ARGS" ] ; then
+            /opt/CrowdStrike/falconctl -s -f ${FALCON_ARGS}
+        fi
     fi
 fi
