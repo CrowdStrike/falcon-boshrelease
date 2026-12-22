@@ -1,0 +1,33 @@
+name: falcon-sensor
+version: 1.14.0
+commit_hash: e20c909
+uncommitted_changes: true
+jobs:
+- name: falcon-linux-sensor
+  version: 705b68b218d8cecb4b97d8585c0afea854f41e828334d3d4477a4de05ee8ca97
+  fingerprint: 705b68b218d8cecb4b97d8585c0afea854f41e828334d3d4477a4de05ee8ca97
+  sha1: sha256:3c0448d5f544cbf21a248098d6359901db3a00e54f8051d7052123fbc592a176
+  packages:
+  - falcon-linux-sensor
+- name: falcon-windows-sensor
+  version: a5bf14c658e849c8de03379e2a0a2893137a4508889995677b6a125686945343
+  fingerprint: a5bf14c658e849c8de03379e2a0a2893137a4508889995677b6a125686945343
+  sha1: sha256:0e676a9f131ff58631730b348d4cc70490a34abddf0df275bc9cb2aed6bac36f
+  packages:
+  - falcon-windows-sensor
+packages:
+- name: falcon-linux-sensor
+  version: 5eaea9cd16c44d6c230adb3a95275d3ae08fe4694d5c6838de893c1c87ed908e
+  fingerprint: 5eaea9cd16c44d6c230adb3a95275d3ae08fe4694d5c6838de893c1c87ed908e
+  sha1: sha256:c49f87ea83c5ee9b482e388a79eb2185c57206234eca8f9f78cc2e3649daafa7
+  dependencies: []
+- name: falcon-windows-sensor
+  version: 828b2c29bef3526a795e5a7fd3a7d3756497e37301c6e0dcbe3643948f00fdfb
+  fingerprint: 828b2c29bef3526a795e5a7fd3a7d3756497e37301c6e0dcbe3643948f00fdfb
+  sha1: sha256:811aa6252ff445cf08b6b239811120f3e2ffe362d95c3ac7632d158ef8333f1f
+  dependencies: []
+license:
+  version: 205debb9fd314d2daf1f31088dc278a9aa33de3dbfc10cd87b6ff8ddd32afcc0
+  fingerprint: 205debb9fd314d2daf1f31088dc278a9aa33de3dbfc10cd87b6ff8ddd32afcc0
+  sha1: sha256:0182b008bded53f877181f6e97c26dc2e84392fe9d383bfd3a4ab237117133f1
+no_compression: false
